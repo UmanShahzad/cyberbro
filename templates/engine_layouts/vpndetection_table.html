@@ -7,6 +7,8 @@
 
         {% if result.vpndetection.is_vpn == True %}
             <strong>VPN: </strong>{{ result.vpndetection.is_vpn }}<br />
+        {% elif result.vpndetection.is_vpn is none %}
+            <strong>VPN: </strong>Unknown<br />
         {% endif %}
 
         {% if result.vpndetection.is_tor == True %}

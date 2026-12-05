@@ -456,7 +456,7 @@ Once the analysis is complete, retrieve the results using the `analysis_id`.
 ### VPNDetection
 **Name**: `vpndetection`  
 **Supports**: IP, VPN, free_no_key  
-**Explaination**: Checks VPNDetection for IP, reversed obtained IP for a given domain / URL: VPN, Tor, privacy relay (such as iCloud Private Relay), country and ASN, free, no API key
+**Explaination**: Checks VPNDetection for IP, reversed obtained IP for a given domain / URL: VPN, Tor, privacy relay (such as iCloud Private Relay), country and ASN, free, no API key; an optional free key (`VPNDETECTION`) answers the VPN flag on its quota, and without it the flag may read unknown
 
 ### WebScout
 **Name**: `webscout`  

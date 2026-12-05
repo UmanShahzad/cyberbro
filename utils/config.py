@@ -64,6 +64,7 @@ class Secrets:
     disable_version_check: bool = False
     ssl_verify: bool = True
     virustotal: str = ""
+    vpndetection: str = ""
     webscout: str = ""
 
     # Method to iterate through the dataclass fields

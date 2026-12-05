@@ -58,6 +58,7 @@ After migration:
 ```bash
 PROXY_URL=http://127.0.0.1:9000
 VIRUSTOTAL=api_key_here
+VPNDETECTION=api_key_here
 ALIENVAULT=api_key_here
 ABUSEIPDB=api_key_here
 IPAPI=api_key_here
@@ -160,6 +161,7 @@ services:
       - SPUR_US=${SPUR_US:-}
       - THREATFOX=${THREATFOX:-}
       - VIRUSTOTAL=${VIRUSTOTAL:-}
+      - VPNDETECTION=${VPNDETECTION:-}
       - WEBSCOUT=${WEBSCOUT:-}
       - SSL_VERIFY=${SSL_VERIFY:-}
       - PROXY_URL=${PROXY_URL:-}
@@ -185,6 +187,7 @@ Example `.env`:
 
 ```bash
 VIRUSTOTAL=api_key_here
+VPNDETECTION=api_key_here
 ABUSEIPDB=api_key_here
 GUI_ENABLED_ENGINES=reverse_dns,rdap_whois,ipquery,abuseipdb,virustotal
 API_CACHE_TIMEOUT=1800

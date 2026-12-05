@@ -137,13 +137,51 @@ def test_analyze_minimal_response(engine, ipv4_observable):
     result = engine.analyze(ipv4_observable)
 
     assert result is not None
-    assert result["is_vpn"] is False
+    assert result["is_vpn"] is None
     assert result["is_tor"] is False
     assert result["is_relay"] is False
     assert result["country_code"] == "Unknown"
     assert result["country_name"] == "Unknown"
     assert result["asn"] == "Unknown"
     assert result["as_name"] == "Unknown"
+
+
+@responses.activate
+def test_analyze_without_vpn_flag_is_unknown(engine, ipv4_observable):
+    """An answer without is_vpn (no key, or a spent quota) reads unknown, never clean."""
+    data = full_response(ipv4_observable.value)
+    del data["is_vpn"]
+    responses.add(responses.GET, f"{API}/{ipv4_observable.value}", json=data)
+
+    result = engine.analyze(ipv4_observable)
+
+    assert result is not None
+    assert result["is_vpn"] is None
+    assert result["is_tor"] is False
+    assert engine.create_export_row(result)["vpnd_vpn"] is None
+
+
+@responses.activate
+def test_analyze_sends_key_when_set(ipv4_observable):
+    secrets = Secrets()
+    secrets.vpndetection = "test-key"
+    engine = VPNDetectionEngine(secrets, proxies={}, ssl_verify=True)
+    responses.add(
+        responses.GET, f"{API}/{ipv4_observable.value}", json=full_response(ipv4_observable.value)
+    )
+
+    assert engine.analyze(ipv4_observable) is not None
+    assert responses.calls[0].request.headers["X-Api-Key"] == "test-key"
+
+
+@responses.activate
+def test_analyze_sends_no_key_by_default(engine, ipv4_observable):
+    responses.add(
+        responses.GET, f"{API}/{ipv4_observable.value}", json=full_response(ipv4_observable.value)
+    )
+
+    assert engine.analyze(ipv4_observable) is not None
+    assert "X-Api-Key" not in responses.calls[0].request.headers
 
 
 @pytest.mark.parametrize("status_code", [400, 429, 500, 503])

@@ -12,6 +12,8 @@
 
         {% if vpnd.is_vpn %}
         <p><strong>VPN: </strong>{{ vpnd.is_vpn }}</p>
+        {% elif vpnd.is_vpn is none %}
+        <p><strong>VPN: </strong>Unknown (set VPNDETECTION to a free key)</p>
         {% endif %}
         {% if vpnd.is_tor %}
         <p><strong>Tor: </strong>{{ vpnd.is_tor }}</p>
@@ -19,7 +21,7 @@
         {% if vpnd.is_relay %}
         <p><strong>Relay: </strong>{{ vpnd.relay_provider or vpnd.is_relay }}</p>
         {% endif %}
-        {% if not vpnd.is_vpn and not vpnd.is_tor and not vpnd.is_relay %}
+        {% if vpnd.is_vpn is sameas false and not vpnd.is_tor and not vpnd.is_relay %}
         <p><strong>Type: </strong>No VPN, Tor or relay</p>
         {% endif %}
     </div>

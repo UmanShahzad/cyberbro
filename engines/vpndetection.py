@@ -25,7 +25,12 @@ class VPNDetectionEngine(BaseEngine):
     def analyze(self, observable: Observable) -> dict[str, Any] | None:
         try:
             url = f"https://api.vpndetection.io/{observable.value}"
-            response = requests.get(url, proxies=self.proxies, verify=self.ssl_verify, timeout=5)
+            # Optional: a free key answers the VPN flag on its quota
+            api_key = self.secrets.vpndetection
+            headers = {"X-Api-Key": api_key} if api_key else None
+            response = requests.get(
+                url, headers=headers, proxies=self.proxies, verify=self.ssl_verify, timeout=5
+            )
             response.raise_for_status()
 
             data = response.json()
@@ -47,7 +52,8 @@ class VPNDetectionEngine(BaseEngine):
 
         return {
             "ip": data["ip"],
-            "is_vpn": data.get("is_vpn", False),
+            # None when the answer has no VPN flag: unknown, never clean
+            "is_vpn": data.get("is_vpn"),
             "is_tor": data.get("is_tor", False),
             "is_relay": data.get("is_relay", False),
             "relay_provider": relay.get("provider") or None,

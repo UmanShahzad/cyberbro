@@ -156,6 +156,7 @@ SHODAN=token_here
 SPUR_US=token_here
 THREATFOX=token_here
 VIRUSTOTAL=token_here
+VPNDETECTION=token_here
 WEBSCOUT=token_here
 ```
 
